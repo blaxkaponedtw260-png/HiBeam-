@@ -1,0 +1,20 @@
+---
+// Example: Astro Implementation
+import SpeedInsights from '@vercel/speed-insights/astro';
+
+const { title, description } = Astro.props;
+---
+
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+
+<SpeedInsights />
+
+<!-- Optional: Custom beforeSend function -->
+<script is:inline>
+  function speedInsightsBeforeSend(data) {
+    console.log("Speed Insights before send", data)
+    return data;
+  }
+</script>
